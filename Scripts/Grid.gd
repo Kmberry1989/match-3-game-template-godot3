@@ -647,6 +647,30 @@ func _recalc_start():
 
 func _on_viewport_size_changed():
 	_recalc_start()
+	_reposition_board_to_grid()
+
+# Re-snap every board element to its grid cell after the viewport changes size.
+# _recalc_start() only moves the board origin; without this the dots keep their
+# old pixel positions while input (pixel_to_grid) uses the new origin, so taps
+# land on the wrong cells after a resize / rotation. The boss, its health bar
+# and the Down-to-Earth chest are repositioned the same way.
+func _reposition_board_to_grid():
+	if all_dots == null or all_dots.empty():
+		return
+	for i in range(width):
+		for j in range(height):
+			var d = all_dots[i][j]
+			if d != null and is_instance_valid(d):
+				d.position = grid_to_pixel(i, j)
+	if boss != null and is_instance_valid(boss):
+		var bp = boss.get("grid_pos")
+		if bp != null:
+			boss.position = grid_to_pixel(float(bp.x) + 0.5, float(bp.y) + 0.5)
+		if boss.has_method("position_health_bar"):
+			boss.position_health_bar(self)
+	var chest = get_node_or_null("ChestNode")
+	if chest != null and is_instance_valid(chest):
+		chest.position = grid_to_pixel(int(width / 2), height - 1)
 
 func _apply_mobile_tuning() -> void:
 	_mobile_tuning_enabled = false

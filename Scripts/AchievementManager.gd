@@ -15,6 +15,12 @@ func _ready():
 	if PlayerManager != null and typeof(PlayerManager.player_data) == TYPE_DICTIONARY:
 		progress = PlayerManager.player_data.get("achievement_progress", {})
 
+# Public reload entry point (Game.gd calls this after correcting the
+# achievements path setting; previously this method did not exist, so the
+# has_method() guard in Game.gd silently skipped the reload).
+func load_achievements():
+	_load_achievements()
+
 func _load_achievements():
 	achievements.clear()
 	var dir = Directory.new()

@@ -29,18 +29,22 @@ scale = Vector2( 0.58284, 0.82963 )
 texture = ExtResource( 3 )
 
 [node name="Container" type="TextureRect" parent="."]
-margin_left = 357.0
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -183.0
 margin_top = 76.0
-margin_right = 530.0
+margin_right = -10.0
 margin_bottom = 187.0
 texture = ExtResource( 4 )
 expand = true
 
 [node name="Longcontainer" type="TextureRect" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
 margin_left = 55.0
-margin_top = 804.0
+margin_top = -156.0
 margin_right = 509.0
-margin_bottom = 958.0
+margin_bottom = -2.0
 rect_scale = Vector2( 0.933775, 0.933775 )
 texture = ExtResource( 2 )
 expand = true
@@ -189,33 +193,39 @@ uppercase = true
 
 [node name="PauseButton" type="Button" parent="."]
 anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
+anchor_bottom = 1.0
 margin_left = -205.934
-margin_top = 812.5
+margin_top = -147.5
 margin_right = -45.934
-margin_bottom = 964.5
+margin_bottom = 4.5
 rect_scale = Vector2( 0.867352, 0.86271 )
 icon = ExtResource( 7 )
 flat = true
 
 [node name="HomeButton" type="Button" parent="."]
 anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
+anchor_bottom = 1.0
 margin_left = -340.934
-margin_top = 812.5
+margin_top = -147.5
 margin_right = -180.934
-margin_bottom = 964.5
+margin_bottom = 4.5
 rect_scale = Vector2( 0.867352, 0.86271 )
 icon = ExtResource( 8 )
 flat = true
 
 [node name="ShopButton" type="Button" parent="."]
 anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
+anchor_bottom = 1.0
 margin_left = -475.934
-margin_top = 812.5
+margin_top = -147.5
 margin_right = -315.934
-margin_bottom = 964.5
+margin_bottom = 4.5
 rect_scale = Vector2( 0.867352, 0.86271 )
 icon = ExtResource( 9 )
 flat = true
