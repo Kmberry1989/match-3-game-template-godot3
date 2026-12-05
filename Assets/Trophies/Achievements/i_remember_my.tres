@@ -1,4 +1,4 @@
-[gd_resource type="Achievement" load_steps=4 format=2]
+[gd_resource type="Resource" load_steps=4 format=2]
 
 [ext_resource path="res://addons/milestone/scripts/achievements/achievement.gd" type="Script" id=1]
 [ext_resource path="res://Assets/Trophies/trophy_iremembermy.png" type="Texture" id=2]
