@@ -940,7 +940,8 @@ func _get_closest_dot_to_point(global_pos: Vector2):
 func _begin_drag(dot: Node2D, screen_pos: Vector2, is_mouse: bool) -> bool:
 	if dot == null:
 		return false
-	if state != move or dot.is_arrested:
+	# Keys are ingredients and may be moved when the swap creates a match.
+	if state != move or (dot.is_arrested and not dot.is_ingredient):
 		return false
 	_restart_idle_timers()
 	idle_hint_count = 0
@@ -1041,8 +1042,9 @@ func swap_dots(col1, row1, col2, row2) -> bool:
 		# --- NEW: Block swaps with boss tiles ---
 		if boss_tiles.has(Vector2(col1,row1)) or boss_tiles.has(Vector2(col2,row2)):
 			return false
-		# --- NEW: Block swaps with ingredients/arrested dots ---
-		if first_dot.is_arrested or other_dot.is_arrested:
+		# Arrested regular dots cannot move. Keys may move only when the swap
+		# makes a match, regardless of whether the key is the dragged tile.
+		if (first_dot.is_arrested and not first_dot.is_ingredient) or (other_dot.is_arrested and not other_dot.is_ingredient):
 			return false
 		if first_dot.is_ingredient or other_dot.is_ingredient:
 			if not _swap_creates_match(col1, row1, col2, row2):
@@ -2343,10 +2345,6 @@ func find_potential_match_group():
 			if all_dots[i][j] == null:
 				continue
 			if i < width - 1 and all_dots[i+1][j] != null:
-				# --- MODIFIED: Check for ingredient block ---
-				if (all_dots[i][j].is_ingredient or all_dots[i+1][j].is_ingredient) and Vector2.RIGHT.x != 0:
-					continue
-				# ----------------------------------------
 				if can_move_create_match(i, j, Vector2.RIGHT):
 					var pos = _compute_yawn_group_for_swap(i, j, Vector2.RIGHT)
 					if pos.size() >= 3:
@@ -2378,11 +2376,6 @@ func _compute_match_triplet_after_swap(i, j, direction):
 		return []
 	if all_dots[i][j] == null or all_dots[other_i][other_j] == null:
 		return []
-	# --- MODIFIED: Block ingredient swaps ---
-	if (all_dots[i][j].is_ingredient or all_dots[other_i][other_j].is_ingredient) and direction.x != 0:
-		return []
-	# --------------------------------------
-
 	var original_color = all_dots[i][j].color
 	var other_color = all_dots[other_i][other_j].color
 
@@ -2428,11 +2421,6 @@ func _compute_yawn_group_for_swap(i, j, direction):
 		return []
 	if all_dots[i][j] == null or all_dots[other_i][other_j] == null:
 		return []
-	# --- MODIFIED: Block ingredient swaps ---
-	if (all_dots[i][j].is_ingredient or all_dots[other_i][other_j].is_ingredient) and direction.x != 0:
-		return []
-	# --------------------------------------
-
 	var original_color = all_dots[i][j].color
 	var other_color = all_dots[other_i][other_j].color
 
@@ -2636,13 +2624,6 @@ func can_move_create_match(i, j, direction):
 	if all_dots[i][j] == null or all_dots[other_i][other_j] == null:
 		return null
 		
-	# --- MODIFIED: Block ingredient swaps ---
-	if (all_dots[i][j].is_ingredient or all_dots[other_i][other_j].is_ingredient):
-		# Exception: allow vertical swaps for ingredients
-		if direction.x != 0:
-			return null
-	# --------------------------------------
-
 	var original_color = all_dots[i][j].color
 	var other_color = all_dots[other_i][other_j].color
 
