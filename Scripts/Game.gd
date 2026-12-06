@@ -32,4 +32,10 @@ func _on_achievement_unlocked(achievement_id):
 	if am and am.has_method("get_achievement_resource"):
 		var achievement_resource = am.get_achievement_resource(achievement_id)
 		if achievement_resource != null:
-			trophy_notification.show_notification(achievement_resource)
+			# TrophyNotification reads legacy Trophy fields (unlocked_icon /
+			# trophy_name) but Milestone Achievements only carry icon / name.
+			# Translate so the popup actually shows the icon and name.
+			var t = Trophy.new()
+			t.unlocked_icon = achievement_resource.icon
+			t.trophy_name = achievement_resource.name
+			trophy_notification.show_notification(t)
